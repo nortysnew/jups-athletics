@@ -1,0 +1,5 @@
+Fonts in this folder are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org):
+- Archivo (Omnibus-Type) https://fonts.google.com/specimen/Archivo
+- JetBrains Mono (JetBrains) https://fonts.google.com/specimen/JetBrains+Mono
+- Saira Condensed (Omnibus-Type) https://fonts.google.com/specimen/Saira+Condensed
+Hosted locally so visitors' browsers do not contact Google.
