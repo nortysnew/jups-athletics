@@ -320,6 +320,10 @@ main{position:relative}
 .wl .size span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 4px;background:rgba(18,21,20,.78);border:1px solid var(--line-strong);border-radius:12px;color:var(--text-primary);font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;cursor:pointer;white-space:nowrap;transition:border-color .2s,background .2s,box-shadow .2s}
 .wl .size input:checked+span{border-color:var(--accent);background:var(--accent-muted);box-shadow:0 0 0 3px var(--accent-muted)}
 .wl .size input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.wl .models[hidden]{display:none}
+.wl .models legend{margin-bottom:6px}
+.wl .models .req{margin-left:8px}
+@media(max-width:420px){.wl .models{grid-template-columns:repeat(2,minmax(0,1fr))}.wl .models .size:last-child{grid-column:1/-1}}
 .final .wl .phone-note,.wl .wl-privacy{color:var(--text-secondary);font-size:.8rem;line-height:1.45;margin:0}
 .wl .wl-privacy{justify-self:start;display:inline-flex;align-items:center;min-height:24px;text-decoration:underline}
 .wl .consent{display:flex;align-items:flex-start;gap:10px;padding:2px;color:var(--text-secondary);font-size:.8rem;line-height:1.45;cursor:pointer}
@@ -516,6 +520,12 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
           <div class="lbl"><span class="name" data-wl="l_size"></span><span class="req pflicht" data-wl="req"></span></div>
           <fieldset class="sizes" id="wl-sizes"></fieldset>
         </div>
+        <fieldset class="sizes models" id="wl-model" hidden disabled lang="en">
+          <legend class="lbl"><span class="name">Which one would you get?</span><span class="req pflicht">Required</span></legend>
+          <label class="size"><input type="radio" name="entry.161049541" value="LOCK-1" required><span>LOCK-1</span></label>
+          <label class="size"><input type="radio" name="entry.161049541" value="BOLT-1"><span>BOLT-1</span></label>
+          <label class="size"><input type="radio" name="entry.161049541" value="Not sure yet"><span>Not sure yet</span></label>
+        </fieldset>
         <label class="consent">
           <input type="checkbox" name="entry.1660793338" id="wl-ok" required>
           <span><span data-wl="consent"></span> <b class="req pflicht" data-wl="req"></b></span>
@@ -794,6 +804,7 @@ const WL = {
   }
 };
 const wlForm = $('#wl'), wlTel = $('#wl-tel'), wlMail = $('#wl-mail'), wlOk = $('#wl-ok'), wlSizes = $('#wl-sizes');
+const wlModel = $('#wl-model');
 function wlSizeInputs(){ return $$('input[name="entry.474236516"]', wlSizes); }
 function normalizedWaitlistPhone(value, language){
   if (!/^[+\d().\s-]+$/.test(value)) return '';
@@ -818,6 +829,7 @@ function renderWL(){
   wlMail.placeholder = w.ph_mail;
   wlTel.placeholder = w.ph_tel;
   $('#wl-privacy').href = lang === 'en' ? '/privacy/' : '/datenschutz/';
+  wlModel.hidden = wlModel.disabled = lang !== 'en';
   wlOk.value = w.consent;
   wlSizes.setAttribute('aria-label', w.a_size);
   wlSizes.innerHTML = '';
